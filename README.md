@@ -2,6 +2,8 @@
 
 Section-Aware Meta Title & Description Engine with **Zero Hosted-LLM Egress**.
 
+**Live App:** [https://metacraft-studio.vercel.app](https://metacraft-studio.vercel.app)
+
 ## Quickstart
 
 ```bash
