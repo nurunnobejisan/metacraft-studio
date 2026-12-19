@@ -7,11 +7,17 @@ const MAX_DISCOVERED_PAGES = 50;
 function derivePageName(urlStr: string): string {
   try {
     const u = new URL(urlStr);
-    const path = u.pathname.replace(/\/+$/, '');
-    if (!path || path === '/') return 'Home';
-    const last = path.split('/').filter(Boolean).pop() || 'Page';
+    const segments = u.pathname
+      .replace(/\/+$/, '')
+      .split('/')
+      .filter(Boolean);
+    if (segments.length === 0) return 'Home';
+    let last = segments[segments.length - 1].replace(/\.[^.]+$/, '');
+    if (last.toLowerCase() === 'index' && segments.length >= 2) {
+      last = segments[segments.length - 2];
+    }
+    if (!last || last.toLowerCase() === 'index') return 'Home';
     return last
-      .replace(/\.[^.]+$/, '')
       .replace(/[-_]/g, ' ')
       .replace(/\b\w/g, (c) => c.toUpperCase());
   } catch {
