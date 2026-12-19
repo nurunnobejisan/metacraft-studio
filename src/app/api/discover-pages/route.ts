@@ -91,7 +91,10 @@ export async function POST(req: NextRequest) {
         if (pageRes.ok) {
           const html = await pageRes.text();
           const $ = cheerio.load(html);
-          $('a[href]').each((_, el) => {
+          // Prioritize header & navigation links first so only main site sections are discovered
+          const headerLinks = $('header a[href], nav a[href]');
+          const linkSelection = headerLinks.length >= 2 ? headerLinks : $('a[href]');
+          linkSelection.each((_, el) => {
             if (discovered.size >= MAX_DISCOVERED_PAGES) return false;
             const href = $(el).attr('href')?.trim();
             if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) {
