@@ -24,7 +24,7 @@ describe('section-override authority', () => {
     expect(result.engine).toBe('deterministic');
     expect(result.keywordFocus).toBe('Miami Rooftop Bar');
     expect(result.newTitle).toContain('Dining & Bar');
-    expect(result.newMetaDescription.toLowerCase()).toContain('craft cocktails');
+    expect(result.newMetaDescription.toLowerCase()).toContain('inspired flavors');
     expect(result.violations).toHaveLength(0);
   });
 });

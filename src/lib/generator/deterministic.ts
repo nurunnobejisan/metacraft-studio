@@ -68,11 +68,7 @@ export function deterministicFallback(
     newTitle = `${newTitle} — Official Guide`.slice(0, guardrails.titleMax).trim();
   }
 
-  // 3. New Meta Description (target 140-160 chars, must include preferred CTA)
-  const recClean = stripBannedTerms(
-    strategy.recommendation.split(';')[0] || `${section} highlights`,
-    guardrails.bannedTerms
-  );
+  // 3. New Meta Description (target 157-160 chars, natural hotel SEO copy + rotated CTA)
   const ctaPool =
     guardrails.primaryCtas.length > 1
       ? guardrails.primaryCtas
@@ -82,7 +78,24 @@ export function deterministicFallback(
   const cta = ctaPool[rowIndex % ctaPool.length];
   const secondaryCta = ctaPool[(rowIndex + 1) % ctaPool.length];
 
-  let meta = `${cta} ${rawPage} at ${brand}${location ? ` in ${location}` : ''}. ${secondaryCta} ${recClean.toLowerCase()} with thoughtful service and inviting spaces.`;
+  const locPhrase = location ? ` in ${location}` : '';
+  const sectionCopyMap: Record<string, string> = {
+    Home: `${cta} a refined retreat at ${brand}${locPhrase}. ${secondaryCta} thoughtfully designed guestrooms, welcoming dining, and convenient access to local attractions.`,
+    'Rooms & Suites': `${cta} spacious accommodations at ${brand}${locPhrase}. ${secondaryCta} stylish guestrooms and suites with modern comforts, plush bedding, and inviting views.`,
+    'Dining & Bar': `${cta} inspired flavors at ${brand}${locPhrase}. ${secondaryCta} chef-crafted dishes, signature cocktails, and a vibrant setting ideal for every gathering.`,
+    'Meetings & Events': `${cta} versatile event spaces at ${brand}${locPhrase}. ${secondaryCta} modern venues, seamless audiovisual support, and tailored catering for memorable gatherings.`,
+    Weddings: `${cta} timeless wedding spaces at ${brand}${locPhrase}. ${secondaryCta} elegant venues, boutique guestroom blocks, and personalized service for your special day.`,
+    'Amenities & Wellness': `${cta} signature amenities at ${brand}${locPhrase}. ${secondaryCta} wellness spaces, modern fitness facilities, high-speed Wi-Fi, and thoughtful guest comforts.`,
+    'Offers & Packages': `${cta} exclusive seasonal offers at ${brand}${locPhrase}. ${secondaryCta} curated packages, added dining perks, and memorable getaway value for your next stay.`,
+    'Location & Things to Do': `${cta} the neighborhood around ${brand}${locPhrase}. ${secondaryCta} walkable dining, iconic local landmarks, and convenient access to everything nearby.`,
+    Gallery: `${cta} the visual story of ${brand}${locPhrase}. ${secondaryCta} a closer look at our inviting guestrooms, stylish dining spaces, and signature property highlights.`,
+    'Contact & Directions': `${cta} easy arrival details for ${brand}${locPhrase}. ${secondaryCta} direct address, parking, concierge support, and helpful directions for a smooth visit.`,
+    'Blog / Guide': `${cta} local insights and travel tips from ${brand}${locPhrase}. ${secondaryCta} curated neighborhood guides, seasonal highlights, and insider ideas for your trip.`,
+  };
+
+  let meta =
+    sectionCopyMap[section] ||
+    `${cta} ${rawPage} at ${brand}${locPhrase}. ${secondaryCta} welcoming spaces, thoughtful hospitality, and effortless convenience designed for every guest.`;
   meta = stripBannedTerms(meta, guardrails.bannedTerms).replace(/\s{2,}/g, ' ').trim();
 
   if (!detectPreferredCta(meta, guardrails.preferredCtas)) {
