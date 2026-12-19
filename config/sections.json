@@ -1,0 +1,86 @@
+[
+  {
+    "name": "Home",
+    "urlPatterns": ["^/$", "^/index", "^/home$"],
+    "keywordSignals": ["welcome", "luxury hotel", "boutique hotel", "resort", "stay in"],
+    "defaultRecommendation": "Brand + primary location + core positioning; CTA: Discover / Experience",
+    "preferredCtas": ["Discover", "Experience"]
+  },
+  {
+    "name": "Rooms & Suites",
+    "urlPatterns": ["room", "suite", "accommodation", "stay", "guestroom", "villa", "penthouse"],
+    "keywordSignals": ["king bed", "queen", "suite", "balcony", "ocean view", "city view", "amenities"],
+    "defaultRecommendation": "Room types, comfort features, views, location; CTA: Unwind / Enjoy",
+    "preferredCtas": ["Unwind", "Enjoy"]
+  },
+  {
+    "name": "Dining & Bar",
+    "urlPatterns": ["dining", "restaurant", "bar", "lounge", "bistro", "cafe", "eat", "drink", "menu", "culinary"],
+    "keywordSignals": ["cuisine", "chef", "cocktail", "breakfast", "dinner", "brunch", "rooftop bar"],
+    "defaultRecommendation": "Cuisine style, signature dishes/drinks, ambiance; CTA: Savor / Enjoy",
+    "preferredCtas": ["Savor", "Enjoy"]
+  },
+  {
+    "name": "Meetings & Events",
+    "urlPatterns": ["meeting", "event", "conference", "banquet", "corporate", "ballroom", "venue"],
+    "keywordSignals": ["sq ft", "capacity", "av", "catering", "boardroom", "conference"],
+    "defaultRecommendation": "Sq ft/capacity, AV/catering, corporate/group angle; CTA: Plan / Discover",
+    "preferredCtas": ["Plan", "Discover"]
+  },
+  {
+    "name": "Weddings",
+    "urlPatterns": ["wedding", "bridal", "ceremony", "reception", "nuptials"],
+    "keywordSignals": ["wedding", "bride", "ceremony", "reception", "bespoke", "packages"],
+    "defaultRecommendation": "Venue backdrop, ceremony/reception spaces, bespoke packages; CTA: Explore / Discover",
+    "preferredCtas": ["Explore", "Discover"]
+  },
+  {
+    "name": "Amenities & Wellness",
+    "urlPatterns": ["amenities", "spa", "wellness", "fitness", "pool", "gym", "rooftop", "pet"],
+    "keywordSignals": ["pool", "spa", "fitness", "massage", "sauna", "rooftop", "pet-friendly"],
+    "defaultRecommendation": "Pool, spa, fitness, rooftop, pet-friendly perks; CTA: Relax / Enjoy",
+    "preferredCtas": ["Relax", "Enjoy"]
+  },
+  {
+    "name": "Offers & Packages",
+    "urlPatterns": ["offer", "package", "deal", "special", "promo", "discount"],
+    "keywordSignals": ["seasonal", "package", "save", "complimentary", "getaway", "escape"],
+    "defaultRecommendation": "Seasonal/value perks without hard-sell \"book\" language; CTA: Discover / Enjoy",
+    "preferredCtas": ["Discover", "Enjoy"]
+  },
+  {
+    "name": "Location & Things to Do",
+    "urlPatterns": ["location", "neighborhood", "things-to-do", "attractions", "explore", "area", "guide", "destination"],
+    "keywordSignals": ["downtown", "walking distance", "landmarks", "museum", "beach", "neighborhood"],
+    "defaultRecommendation": "Neighborhood landmarks, walkability, local guide; CTA: Explore / Discover",
+    "preferredCtas": ["Explore", "Discover"]
+  },
+  {
+    "name": "Gallery",
+    "urlPatterns": ["gallery", "photo", "photos", "images", "virtual-tour"],
+    "keywordSignals": ["gallery", "photos", "tour", "visual"],
+    "defaultRecommendation": "Visual tour of property, rooms, and spaces; CTA: Explore / Discover",
+    "preferredCtas": ["Explore", "Discover"]
+  },
+  {
+    "name": "Contact & Directions",
+    "urlPatterns": ["contact", "direction", "map", "parking", "faq", "about"],
+    "keywordSignals": ["address", "phone", "parking", "valet", "concierge", "directions"],
+    "defaultRecommendation": "Address, parking, concierge/inquiry details; CTA: Visit / Plan",
+    "preferredCtas": ["Visit", "Plan"]
+  },
+  {
+    "name": "Blog / Guide",
+    "urlPatterns": ["blog", "journal", "news", "story", "stories", "article", "insider"],
+    "keywordSignals": ["guide", "tips", "itinerary", "insider", "story"],
+    "defaultRecommendation": "Informational/local intent, topic authority; CTA: Discover / Explore",
+    "preferredCtas": ["Discover", "Explore"]
+  },
+  {
+    "name": "Other",
+    "urlPatterns": [],
+    "keywordSignals": [],
+    "defaultRecommendation": "General service/page USP; CTA: Discover / Enjoy",
+    "preferredCtas": ["Discover", "Enjoy"]
+  }
+]
