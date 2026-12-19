@@ -26,7 +26,7 @@ export function Step3SectionEditor({
   const [bulkSection, setBulkSection] = useState(SECTIONS[0]?.name || 'Home');
 
   return (
-    <div className="rounded-2xl border border-[#e0e5ee] bg-white p-6 shadow-sm">
+    <div className="studio-card animate-fade-slide-up rounded-2xl border border-[#e0e5ee] bg-white p-6 shadow-sm" style={{ animationDelay: '0.08s' }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <Layers className="h-5 w-5 text-[#8ec612]" />

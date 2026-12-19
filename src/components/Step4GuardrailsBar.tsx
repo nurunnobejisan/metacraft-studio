@@ -94,7 +94,7 @@ export function Step4GuardrailsBar({
   }
 
   return (
-    <div className="rounded-2xl border border-[#e0e5ee] bg-white p-6 shadow-sm">
+    <div className="studio-card animate-fade-slide-up rounded-2xl border border-[#e0e5ee] bg-white p-6 shadow-sm" style={{ animationDelay: '0.12s' }}>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2">
           <ShieldAlert className="h-5 w-5 text-amber-500" />
