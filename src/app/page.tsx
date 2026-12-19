@@ -213,6 +213,34 @@ export default function HomePage() {
     );
   }
 
+  function handleApplyManualCrawl(id: string, data: Partial<WorkspaceRow['crawl']>) {
+    setRows((prev) =>
+      prev.map((r) => {
+        if (r.input.id !== id) return r;
+        const base = r.crawl || {
+          status: 'measured' as const,
+          httpStatus: 200,
+          finalUrl: r.input.url,
+          oldTitle: '',
+          oldTitleLength: 0,
+          oldMetaDescription: '',
+          oldMetaLength: 0,
+          h1: '',
+          headings: [],
+          breadcrumbs: [],
+          schemaTypes: [],
+          bodyExcerpt: '',
+          detectedBrand: '',
+          detectedLocation: '',
+        };
+        return {
+          ...r,
+          crawl: { ...base, ...data, status: 'measured' },
+        };
+      })
+    );
+  }
+
   function handleRemoveRow(id: string) {
     setRows((prev) => prev.filter((r) => r.input.id !== id));
   }
@@ -292,7 +320,12 @@ export default function HomePage() {
 
       {rows.length > 0 && (
         <>
-          <Step2CrawlStatus rows={rows} crawling={crawling} onStartCrawl={handleStartCrawl} />
+          <Step2CrawlStatus
+            rows={rows}
+            crawling={crawling}
+            onStartCrawl={handleStartCrawl}
+            onApplyManualCrawl={handleApplyManualCrawl}
+          />
           <Step3SectionEditor
             rows={rows}
             onUpdateStrategy={handleUpdateStrategy}

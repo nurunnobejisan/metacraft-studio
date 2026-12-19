@@ -31,7 +31,20 @@ export async function POST(req: NextRequest) {
     const parsedStart = new URL(startUrl);
     const origin = parsedStart.origin;
     const basePath = parsedStart.pathname.replace(/\/+$/, '');
-    const normalizeUrl = (u: string) => u.replace(/#.*$/, '').replace(/\/+$/, '') || u;
+    const normalizeUrl = (u: string) => {
+      try {
+        const parsed = new URL(u);
+        parsed.hash = '';
+        for (const key of Array.from(parsed.searchParams.keys())) {
+          if (/^(utm_|fbclid|gclid|mc_cid|mc_eid|ref)/i.test(key)) {
+            parsed.searchParams.delete(key);
+          }
+        }
+        return parsed.toString().replace(/\/+$/, '') || u;
+      } catch {
+        return u.replace(/#.*$/, '').replace(/\/+$/, '') || u;
+      }
+    };
     const discovered = new Map<string, string>([[normalizeUrl(startUrl), startUrl]]);
 
     const browserHeaders = {

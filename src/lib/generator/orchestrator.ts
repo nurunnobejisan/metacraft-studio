@@ -35,13 +35,19 @@ export async function generateMetadataForRow(
 
   if (useOllama) {
     for (let attempt = 0; attempt <= MAX_OLLAMA_RETRIES; attempt++) {
+      const ctaPool =
+        guardrails.primaryCtas.length > 0
+          ? guardrails.primaryCtas
+          : guardrails.preferredCtas;
+      const assignedCta = ctaPool[(options.rowIndex ?? 0) % ctaPool.length];
       const { systemPrompt, userPrompt } = buildGenerationPrompt(
         input,
         crawl,
         strategy,
         guardrails,
         options.brandSuffix,
-        previousViolations
+        previousViolations,
+        assignedCta
       );
 
       const ollamaResult = await callOllamaChat(systemPrompt, userPrompt, {

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import ExcelJS from 'exceljs';
 import { buildXlsxWorkbook } from '../src/lib/export/xlsx-builder';
-import { NINE_COL_HEADERS } from '../src/lib/export/tsv-builder';
+import { FULL_AUDIT_HEADERS, NINE_COL_HEADERS } from '../src/lib/export/tsv-builder';
 import { WorkspaceRow } from '../src/lib/types';
 
 describe('xlsx-export', () => {
@@ -60,5 +60,20 @@ describe('xlsx-export', () => {
     expect((row2.getCell(5).value as { formula?: string }).formula).toBe('LEN(D2)');
     expect((row2.getCell(7).value as { formula?: string }).formula).toBe('LEN(F2)');
     expect((row2.getCell(9).value as { formula?: string }).formula).toBe('LEN(H2)');
+
+    // Also verify 11-column Full Audit Sheet export
+    const fullBuffer = await buildXlsxWorkbook(rows, 'full');
+    const fullWb = new ExcelJS.Workbook();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    await fullWb.xlsx.load(fullBuffer as any);
+    const fullSheet = fullWb.worksheets[0];
+    const fullHeaders = (fullSheet.getRow(1).values as unknown[]).slice(1);
+    expect(fullHeaders).toEqual([...FULL_AUDIT_HEADERS]);
+    expect(fullHeaders).toHaveLength(11);
+    const fullRow2 = fullSheet.getRow(2);
+    expect((fullRow2.getCell(5).value as { formula?: string }).formula).toBe('LEN(D2)');
+    expect((fullRow2.getCell(7).value as { formula?: string }).formula).toBe('LEN(F2)');
+    expect((fullRow2.getCell(9).value as { formula?: string }).formula).toBe('LEN(H2)');
+    expect((fullRow2.getCell(11).value as { formula?: string }).formula).toBe('LEN(J2)');
   });
 });

@@ -11,7 +11,8 @@ export function buildGenerationPrompt(
   strategy: SectionStrategy,
   guardrails: GuardrailsConfig,
   brandSuffix?: string,
-  previousViolations?: string[]
+  previousViolations?: string[],
+  assignedCta?: string
 ): PromptPair {
   const systemPrompt = `You are an expert hospitality and business SEO copywriter.
 You MUST output ONLY valid JSON with this exact schema:
@@ -29,7 +30,7 @@ STRICT RULES:
    - newTitle: ${guardrails.titleMin} to ${guardrails.titleMax} characters (max ${guardrails.titleMaxPixels}px).${brandSuffix ? ` Include brand suffix "${brandSuffix}" if it fits cleanly.` : ''}
    - newMetaDescription: ${guardrails.metaMin} to ${guardrails.metaMax} characters (max ${guardrails.metaMaxPixels}px).
 4. CALL TO ACTION:
-   - newMetaDescription MUST include "${guardrails.primaryCtas[0]}" or "${guardrails.primaryCtas[1]}" (or another preferred CTA: ${guardrails.preferredCtas.join(', ')}).`;
+   - newMetaDescription MUST start with "${assignedCta || guardrails.primaryCtas[0]}" (do NOT repeat the previous row's opening verb).`;
 
   const retryNote =
     previousViolations && previousViolations.length > 0
