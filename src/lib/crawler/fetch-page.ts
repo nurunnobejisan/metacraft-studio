@@ -43,6 +43,16 @@ export async function fetchPage(url: string, timeoutMs = DEFAULT_TIMEOUT_MS): Pr
       lastStatus = response.status;
 
       if (response.ok) {
+        const contentType = response.headers.get('content-type') || '';
+        if (contentType && !contentType.includes('text/html') && !contentType.includes('application/xhtml')) {
+          return {
+            ok: false,
+            httpStatus: response.status,
+            finalUrl: response.url || normalizedUrl,
+            html: '',
+            error: `Skipped non-HTML content (${contentType.split(';')[0]})`,
+          };
+        }
         const html = await response.text();
         return {
           ok: true,

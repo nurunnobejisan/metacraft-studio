@@ -8,10 +8,18 @@ export function extractDomData(
 ): CrawledPageData {
   const $ = cheerio.load(html);
 
-  const oldTitle = $('title').first().text().replace(/\s+/g, ' ').trim();
+  const oldTitle = (
+    $('title').first().text() ||
+    $('meta[property="og:title"]').attr('content') ||
+    $('meta[name="twitter:title"]').attr('content') ||
+    ''
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
   const oldMetaDescription = (
     $('meta[name="description"]').attr('content') ||
     $('meta[property="og:description"]').attr('content') ||
+    $('meta[name="twitter:description"]').attr('content') ||
     ''
   )
     .replace(/\s+/g, ' ')
