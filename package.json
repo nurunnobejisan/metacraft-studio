@@ -1,6 +1,15 @@
 {
   "name": "metacraft-studio",
   "version": "1.0.0",
+  "license": "MIT",
+  "description": "Section-aware meta title & description engine with local Ollama generation, deterministic fallback, and zero hosted-LLM egress.",
+  "keywords": [
+    "nextjs",
+    "react",
+    "tailwindcss",
+    "seo",
+    "meta-tags"
+  ],
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
@@ -8,10 +17,7 @@
     "start": "next start",
     "test": "vitest run"
   },
-  "keywords": [],
   "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
     "cheerio": "^1.2.0",
     "exceljs": "^4.4.0",

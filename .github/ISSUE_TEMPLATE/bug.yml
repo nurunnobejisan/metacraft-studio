@@ -1,0 +1,12 @@
+name: Bug report
+description: Something in MetaCraft Studio does not work as documented.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
